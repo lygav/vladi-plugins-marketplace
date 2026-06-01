@@ -1,6 +1,24 @@
 ---
 name: squad-project-onboarding
-description: Onboard a Squad agentic AI team to become **subject-matter experts** on the current project, so the developer gains a team of experienced teammates who can teach, guide, and answer expert-level questions on demand. Use this skill at the start of any project where the developer wants their Squad team to deeply understand the codebase — not just provide a surface tour. Trigger phrases include "onboard the squad", "onboard my team", "I want my team to know this project", "build a team of experts", "get the squad up to speed", "agentic team onboarding", "make my agents experts", "squad project onboarding", but also softer cues like "I just landed on this repo and want to build a real team around it", "the team should learn this codebase", or "I want my agents to think like senior engineers on this project". The skill orchestrates **multi-pass iterative learning**: domain-aligned casting, parallel deep-dives, rubber-duck challenge passes by a fresh-senior-dev persona, cross-team integration, and developer-driven validation. The developer-facing artifacts (summaries, diagrams) are byproducts; the **expert team itself is the deliverable**. Do NOT use for a developer who already has a concrete ship-task or audit-task in hand — those have their own modes.
+description: >-
+  Onboard a Squad agentic AI team to become subject-matter experts on the
+  current project, so the developer gains a team of experienced teammates who
+  can teach, guide, and answer expert-level questions on demand. Use this
+  skill at the start of any project where the developer wants their Squad
+  team to deeply understand the codebase, not just provide a surface tour.
+  Trigger phrases include "onboard the squad", "onboard my team", "I want my
+  team to know this project", "build a team of experts", "get the squad up
+  to speed", "agentic team onboarding", "make my agents experts", "squad
+  project onboarding", but also softer cues like "I just landed on this repo
+  and want to build a real team around it", "the team should learn this
+  codebase", or "I want my agents to think like senior engineers on this
+  project". The skill orchestrates multi-pass iterative learning with
+  domain-aligned casting, parallel deep-dives, rubber-duck challenge passes
+  by a fresh-senior-dev persona, cross-team integration, and developer-driven
+  validation. The developer-facing artifacts (summaries, diagrams) are
+  byproducts; the expert team itself is the deliverable. Do NOT use for a
+  developer who already has a concrete ship-task or audit-task in hand,
+  those have their own modes.
 ---
 
 # Squad Project Onboarding
