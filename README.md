@@ -49,6 +49,22 @@ The setup wizard handles everything — archetype selection, team casting, telem
 
 **📖 Full documentation:** [lygav.github.io/vladi-plugins-marketplace](https://lygav.github.io/vladi-plugins-marketplace/)
 
+### Development workflows
+
+| Plugin | Version | What it does |
+|--------|---------|--------------|
+| [squad-project-onboarding](plugins/squad-project-onboarding/) | 0.1.0 | Build a team of project experts through repeated codebase exploration and validation. |
+| [architecture-design-process](plugins/architecture-design-process/) | 0.1.0 | Turn ideas into use cases and reviewed, layered design documents. |
+| [sdlc-practices](plugins/sdlc-practices/) | 0.6.0 | Plan runnable increments with [vertical-gate-planning](plugins/sdlc-practices/skills/vertical-gate-planning/SKILL.md), track acceptance and coordinate parallel work, reviews and merges. |
+
+Install any workflow independently:
+
+```bash
+copilot plugin install squad-project-onboarding@vladi-plugins-marketplace
+copilot plugin install architecture-design-process@vladi-plugins-marketplace
+copilot plugin install sdlc-practices@vladi-plugins-marketplace
+```
+
 ## License
 
 MIT

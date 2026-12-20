@@ -1,7 +1,7 @@
 {
   "name": "sdlc-practices",
-  "version": "0.1.0",
-  "description": "Battle-tested SDLC practices for AI agent team coordination — branch isolation, task decomposition, review gates, and dispatch patterns.",
+  "version": "0.6.0",
+  "description": "Plan runnable vertical gates, track acceptance evidence, and coordinate agent work packages, branch isolation, reviews and merges.",
   "author": {
     "name": "Vladi Lyga"
   }

@@ -1,7 +1,15 @@
 ---
 name: sdlc-practices
-description: This skill should be used when the user asks to "plan work", "dispatch agents", "create a feature branch", "launch parallel tasks", "review code", "merge branches", "break down a task", "run code review", "design to implementation", "implementation checkpoint", "verify before implementing", "scout codebase", "DDD language", "ubiquitous language", or when coordinating multi-agent development workflows. Provides battle-tested SDLC rules for AI agent team coordination including branch isolation, task decomposition, review gates, and dispatch patterns.
-version: 0.5.0
+description: >-
+  This skill should be used when the user asks to "break down the active gate",
+  "dispatch agents", "create a feature branch", "launch parallel tasks",
+  "review code", "run code review", "merge branches", "verify before implementing",
+  run an "implementation checkpoint", "scout the codebase", or apply
+  "DDD language" or "ubiquitous language". It coordinates
+  work packages, branch isolation, testing and review within an approved gate.
+  The sibling vertical-gate-planning skill handles implementation roadmaps
+  and gate acceptance.
+version: 0.6.0
 ---
 
 # SDLC Practices for AI Agent Teams
@@ -54,8 +62,8 @@ Never send an agent to fix a large-scope problem blind. First diagnose the scope
 
 **Pattern:**
 1. **Scout** — one small agent or direct tool use to count/categorize the problem
-2. **Plan** — coordinator groups findings into work packages by theme or file scope
-3. **Execute** — dispatch agents per work package (parallel when no file overlap)
+2. **Plan** — group findings within the approved active gate by behavior and file scope
+3. **Execute** — dispatch independent packages in parallel only with disjoint write scopes
 
 **Anti-pattern:** "Fix all linter warnings" as a single mega-task. Correct: count warnings by category → plan fix groups → dispatch per category.
 
@@ -66,7 +74,7 @@ Scope inversely correlates with quality. A focused agent with 5 surgical fixes c
 **Guidelines:**
 - Target 3–7 changes per agent dispatch
 - If the task description exceeds ~200 words of instructions, it's too big — split it
-- If estimated file count exceeds 15 files, split by layer or module
+- If estimated file count exceeds 15 files, split into smaller packages within the same gate
 
 ### 5. Review Gate Before Every Merge
 
@@ -96,7 +104,7 @@ The coordinator's role is orchestration: planning, dispatching, reviewing findin
 
 ### 7. Parallel Work Requires No File Overlap
 
-Two agents may run in parallel ONLY when their file scopes don't overlap. Before launching parallel agents, verify:
+Run packages in parallel ONLY inside the active gate, with agreed contracts, no dependency on each other's unfinished work and one writer per file. Before launching parallel agents, verify:
 
 - No shared source files between work packages
 - No shared test files (unless read-only)
@@ -371,7 +379,7 @@ Expensive initialization (process start, session creation, model selection) shou
 
 ## Design-to-Implementation Bridge
 
-This section bridges the gap between the architecture design process (brainstorm → vision → use cases → design → review) and the implementation phase covered by the rest of this skill. Before writing any implementation code, verify that the design foundation is complete and then scout the codebase to plan your implementation work packages.
+Use [vertical-gate-planning](../vertical-gate-planning/SKILL.md) to turn a reviewed design into a repository roadmap, obtain approval and track acceptance. Use this skill to coordinate implementation inside the active gate. A branch review authorizes a merge, not acceptance of the gate.
 
 ### 1. SDLC Checkpoint — Verify Before Implementing
 
@@ -382,7 +390,7 @@ Before writing any implementation code, verify the design process is complete. D
 - ✅ **Design docs done** (concepts, contracts, invariants — no code) — architecture is defined across all layers
 - ✅ **Architecture review passed** (consistency, traceability, feasibility) — design has been validated
 - ✅ **Test plan exists** (scenarios mapped to use cases) — acceptance criteria are clear
-- ➡️ **NOW: implement**
+- ✅ **Plan approved** — the current gate names a runnable outcome, measurable exits and regression checks; all preceding gates are accepted
 
 If any checkpoint is missing, go back. Don't implement against incomplete design. Half-finished use cases lead to missing error paths. Unreviewed design docs lead to layer violations and architectural drift. A test plan created after implementation is just documentation of what you already built, not a quality gate.
 
@@ -392,7 +400,7 @@ If any checkpoint is missing, go back. Don't implement against incomplete design
 
 The existing "Diagnose Before Dispatching" rule (#3 in Core Rules) introduces this concept but focuses on problem diagnosis. Here we expand it into a full implementation scouting procedure that bridges design to code.
 
-Before dispatching implementation work packages, scout the codebase to understand what exists, what patterns to follow, and how to structure the work. This is the transition from "what to build" (design) to "how to build it" (implementation plan).
+Before dispatching implementation work packages, scout the path needed for the approved gate. Leave later gates out of scope.
 
 **Full scouting procedure:**
 
@@ -407,14 +415,14 @@ Before dispatching implementation work packages, scout the codebase to understan
 - Middleware or pipeline registration points
 - Database migration patterns
 
-**c. Map the implementation** — For each design concept, identify the concrete work:
+**c. Map the implementation** — For each exit check, identify the concrete work:
 - **New files/classes to create** — entities, value objects, ports, adapters, workflows, handlers
 - **Existing files to modify** — DI registration, app startup, config files, migration scripts
-- **Dependencies** — what must be built first (e.g., domain entities before workflows, workflows before adapters)
+- **Dependencies** — which contracts must be agreed or changes integrated before dependent work starts
 - **File overlaps** — which changes touch the same files (blocks parallelization)
 
 **d. Produce work packages** — Group changes into focused, isolated units:
-- Group by architectural layer (domain → application → adapters → infrastructure)
+- Group by behavior and ownership within this gate, not by architectural layer
 - Target 3-7 changes per work package
 - No file overlap between parallel work packages
 - Shared files (DI, config, migrations) assigned to exactly one work package
@@ -428,25 +436,23 @@ Before dispatching implementation work packages, scout the codebase to understan
 
 **Example mapping:**
 ```
-Design doc: "User authentication with JWT tokens"
+Gate 1: Download a one-row report through the existing report page.
 
 Scout findings:
-- Existing: PasswordHasher class, IUserRepository port
-- Missing: JWT service, login endpoint, auth middleware
-- Patterns: API endpoints in Adapters/Api/, DI in Program.cs
+- Existing: report query, access policy and browser harness
+- Agreed: Download button, CSV column order, denied access returns no file
 
-Work packages:
-WP1 (domain): Add User.VerifyPassword() method [1 file]
-WP2 (application): Create JwtTokenService [2 files: interface + impl]
-WP3 (adapters): Add POST /auth/login endpoint [1 file]
-WP4 (infrastructure): Register services in DI [1 file: Program.cs]
-WP5 (tests): Integration tests for login flow [3 files]
+Independent work packages in Gate 1:
+WP-A: Wire download through the existing query and policy [ReportPage, ReportExport, Routes]
+WP-B: Exercise permitted and denied downloads [DownloadTests, OneRowFixture]
 
-Dependencies: WP1 → WP2 → WP3 → WP4
-Parallel: WP5 can start after WP3 (doesn't block deployment)
+Run in parallel against the agreed contract; WP-A alone edits Routes.
+Merge WP-A first, then verify WP-B against the updated mainline before merging it.
+After integration: parse the downloaded row, verify denial and rerun access tests.
+Record evidence before accepting Gate 1. Batch exports remain out of scope.
 ```
 
-**Output:** A concrete implementation plan with sequenced work packages ready for dispatch. Each package has a clear scope, explicit file boundaries, and known dependencies.
+**Output:** Scoped work packages for the active gate, each with explicit file boundaries, dependencies and a check tied to the gate's outcome.
 
 ### 3. Architecture Design Process Reference
 
@@ -539,22 +545,19 @@ Code quality requires iteration. Don't accept first implementation drafts — re
 
 ## Work Package Planning
 
-When a code review or task produces many findings, group them into work packages:
+When a code review or task produces many findings, group only those in the active gate into work packages. Record unrelated findings separately.
 
 **Grouping criteria:**
-- By architectural layer (domain, adapters, infrastructure, tests)
-- By file scope (no overlapping files between WPs)
-- By dependency (WP2 depends on WP1's domain changes)
+- By observable behavior and exit check
+- By write scope (one writer per file, including shared configuration)
+- By dependency (serialize work that requires a predecessor's result)
 
 **Dependency chain template:**
 ```
-WP1 (quick fixes) → merge
-    ↓
-WP2 (domain) → merge
-    ↓              ↓
-WP3 (adapters)  WP4 (infra)  ← parallel if no overlap
-    ↓              ↓
-   merge          merge
+Active gate: agreed outcome and contracts
+    ├─ WP-A → review → merge
+    └─ WP-B → review → merge  (parallel only if independent)
+Integrated demonstration + regression checks → update gate scorecard
 ```
 
 **Each WP gets:**
@@ -569,6 +572,7 @@ WP3 (adapters)  WP4 (infra)  ← parallel if no overlap
 You are **{AgentName}** — developer on the {Project} team.
 
 **Repo:** `{repo_path}`
+**Active gate:** {plan path, gate ID, exit check and agreed contract}
 
 ## CRITICAL RULES
 - Work ONLY on `feature/{branch-name}` branch

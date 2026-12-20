@@ -108,6 +108,65 @@
         "consultant",
         "knowledge-service"
       ]
+    },
+    {
+      "name": "sdlc-practices",
+      "description": "Plan runnable vertical gates, track acceptance evidence, and coordinate agent work packages, branch isolation, reviews and merges.",
+      "version": "0.6.0",
+      "source": "plugins/sdlc-practices",
+      "license": "MIT",
+      "keywords": [
+        "sdlc",
+        "vertical-gate-planning",
+        "acceptance",
+        "code-review",
+        "multi-agent"
+      ],
+      "category": "workflow",
+      "tags": [
+        "sdlc",
+        "planning",
+        "multi-agent",
+        "review"
+      ]
+    },
+    {
+      "name": "architecture-design-process",
+      "description": "Design software systems from brainstorming and use cases through layered design documents and architecture review.",
+      "version": "0.1.0",
+      "source": "plugins/architecture-design-process",
+      "license": "MIT",
+      "keywords": [
+        "architecture",
+        "system-design",
+        "use-cases",
+        "design-review"
+      ],
+      "category": "workflow",
+      "tags": [
+        "architecture",
+        "design",
+        "use-cases"
+      ]
+    },
+    {
+      "name": "squad-project-onboarding",
+      "description": "Build a team of project experts through domain-specific codebase exploration, cross-team learning and developer validation.",
+      "version": "0.1.0",
+      "source": "plugins/squad-project-onboarding",
+      "license": "MIT",
+      "keywords": [
+        "squad",
+        "onboarding",
+        "codebase",
+        "domain-experts"
+      ],
+      "category": "workflow",
+      "tags": [
+        "squad",
+        "onboarding",
+        "knowledge-management"
+      ]
     }
   ]
 }
