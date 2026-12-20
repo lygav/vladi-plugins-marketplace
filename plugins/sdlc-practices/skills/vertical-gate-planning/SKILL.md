@@ -9,7 +9,7 @@ description: >-
   applies to "plan work", "persist the plan in the repo", "resume the implementation plan",
   or "continue where we left off" only when the context is a gated plan.
   It plans runnable end-to-end increments and tracks acceptance across sessions.
-version: 0.6.0
+version: 0.6.1
 ---
 
 # Vertical gate planning

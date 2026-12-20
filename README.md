@@ -55,7 +55,7 @@ The setup wizard handles everything — archetype selection, team casting, telem
 |--------|---------|--------------|
 | [squad-project-onboarding](plugins/squad-project-onboarding/) | 0.1.0 | Build a team of project experts through repeated codebase exploration and validation. |
 | [architecture-design-process](plugins/architecture-design-process/) | 0.1.0 | Turn ideas into use cases and reviewed, layered design documents. |
-| [sdlc-practices](plugins/sdlc-practices/) | 0.6.0 | Manage standalone or gated code contributions: isolated branches/worktrees, required review and CI/merge checks, and safe parallel implementation. Also plan roadmaps and track acceptance with [vertical-gate-planning](plugins/sdlc-practices/skills/vertical-gate-planning/SKILL.md). |
+| [sdlc-practices](plugins/sdlc-practices/) | 0.6.1 | Manage standalone or gated code contributions: isolated branches/worktrees, required review and CI/merge checks, and safe parallel implementation. Also plan roadmaps and track acceptance with [vertical-gate-planning](plugins/sdlc-practices/skills/vertical-gate-planning/SKILL.md). |
 
 Install any workflow independently:
 

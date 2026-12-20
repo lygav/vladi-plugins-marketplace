@@ -1,6 +1,6 @@
 {
   "name": "sdlc-practices",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Manage code contributions, isolated branches/worktrees, required review and CI/merge checks, and safe parallel implementation; also plan vertical gates and track acceptance.",
   "author": {
     "name": "Vladi Lyga"

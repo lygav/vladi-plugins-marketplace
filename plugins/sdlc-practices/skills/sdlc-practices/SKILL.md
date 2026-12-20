@@ -12,7 +12,7 @@ description: >-
   scoped work packages, testing and safe parallel implementation.
   The sibling vertical-gate-planning skill handles implementation roadmaps
   and gate acceptance.
-version: 0.6.0
+version: 0.6.1
 ---
 
 # SDLC Practices for AI Agent Teams

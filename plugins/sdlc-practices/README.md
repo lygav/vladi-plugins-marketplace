@@ -1,4 +1,4 @@
-# sdlc-practices (v0.6.0)
+# sdlc-practices (v0.6.1)
 
 Manage code contributions — standalone changes or work inside an approved gate — with branch/worktree isolation, required review and CI/merge checks, and safe parallel implementation. Also plan runnable delivery increments with the bundled vertical-gate-planning skill.
 
