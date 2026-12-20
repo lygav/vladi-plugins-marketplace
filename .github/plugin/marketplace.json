@@ -111,7 +111,7 @@
     },
     {
       "name": "sdlc-practices",
-      "description": "Plan runnable vertical gates, track acceptance evidence, and coordinate agent work packages, branch isolation, reviews and merges.",
+      "description": "Manage code contributions, isolated branches/worktrees, required review and CI/merge checks, and safe parallel implementation; also plan vertical gates and track acceptance.",
       "version": "0.6.0",
       "source": "plugins/sdlc-practices",
       "license": "MIT",

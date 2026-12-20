@@ -1,12 +1,15 @@
 ---
 name: sdlc-practices
 description: >-
-  This skill should be used when the user asks to "break down the active gate",
-  "dispatch agents", "create a feature branch", "launch parallel tasks",
-  "review code", "run code review", "merge branches", "verify before implementing",
-  run an "implementation checkpoint", "scout the codebase", or apply
-  "DDD language" or "ubiquitous language". It coordinates
-  work packages, branch isolation, testing and review within an approved gate.
+  This skill should be used when the user asks to "manage code contributions",
+  "create a feature branch", "isolate worktrees", "dispatch agents",
+  "launch parallel tasks", "review code", "run code review", "merge branches",
+  "check required CI and approvals", "break down a task", "break down the active gate",
+  "verify before implementing", run an "implementation checkpoint",
+  "scout the codebase", or apply "DDD language" or "ubiquitous language".
+  It coordinates standalone contributions and work inside an approved gate:
+  isolated branches/worktrees, required review, CI and merge checks,
+  scoped work packages, testing and safe parallel implementation.
   The sibling vertical-gate-planning skill handles implementation roadmaps
   and gate acceptance.
 version: 0.6.0
@@ -16,7 +19,16 @@ version: 0.6.0
 
 ## Purpose
 
-Provide procedural knowledge for coordinating AI agent teams following strict software development lifecycle practices. These rules emerged from real multi-agent projects and prevent the most common failure modes: branch contamination, scope creep, mega-tasks that time out, and missing review gates.
+Provide procedural knowledge for managing code contributions and coordinating AI agent teams following strict software development lifecycle practices. These rules emerged from real multi-agent projects and prevent the most common failure modes: branch contamination, scope creep, mega-tasks that time out, and missing review gates.
+
+## Applicability and Routing
+
+- Apply contribution discipline to standalone changes as well as work inside an approved gate. An approved vertical gate is not a prerequisite for a standalone contribution.
+- Use [vertical-gate-planning](../vertical-gate-planning/SKILL.md) for design-to-roadmap planning, measurable gate exits and acceptance tracking.
+- For a small standalone fix, confirm the requested behavior, scope and verification without requiring a full design process or roadmap. Retain the design prerequisites below for significant design work and all required tests, checks and reviews for every contribution.
+- Answer unrelated factual code questions directly; invoke neither skill by default.
+
+Distinguish contribution review/CI/merge gates from delivery acceptance gates. When a gated plan is in force, implement only the approved active gate, keep later gates out of scope and preserve its approval and acceptance requirements. A reviewed merge does not accept a delivery gate.
 
 ## Core Rules
 
@@ -62,7 +74,7 @@ Never send an agent to fix a large-scope problem blind. First diagnose the scope
 
 **Pattern:**
 1. **Scout** — one small agent or direct tool use to count/categorize the problem
-2. **Plan** — group findings within the approved active gate by behavior and file scope
+2. **Plan** — group findings within the requested contribution scope by behavior and file scope; when following a gated plan, stay within the approved active gate
 3. **Execute** — dispatch independent packages in parallel only with disjoint write scopes
 
 **Anti-pattern:** "Fix all linter warnings" as a single mega-task. Correct: count warnings by category → plan fix groups → dispatch per category.
@@ -74,11 +86,13 @@ Scope inversely correlates with quality. A focused agent with 5 surgical fixes c
 **Guidelines:**
 - Target 3–7 changes per agent dispatch
 - If the task description exceeds ~200 words of instructions, it's too big — split it
-- If estimated file count exceeds 15 files, split into smaller packages within the same gate
+- If estimated file count exceeds 15 files, split into smaller packages within the same contribution scope (and active gate when following a gated plan)
 
 ### 5. Review Gate Before Every Merge
 
 No branch merges to main without a reviewer pass. The reviewer MUST be a separate agent instance (fresh context, no confirmation bias).
+
+Before merging, satisfy repository branch rules, required CI/status checks and approvals. An independent agent review does not replace repository-required reviews or authorize bypassing merge restrictions.
 
 **Flow:**
 ```
@@ -104,7 +118,7 @@ The coordinator's role is orchestration: planning, dispatching, reviewing findin
 
 ### 7. Parallel Work Requires No File Overlap
 
-Run packages in parallel ONLY inside the active gate, with agreed contracts, no dependency on each other's unfinished work and one writer per file. Before launching parallel agents, verify:
+Run packages in parallel only with agreed contracts, no dependency on each other's unfinished work and one writer per file. When following a gated plan, keep all packages inside the approved active gate. Before launching parallel agents, verify:
 
 - No shared source files between work packages
 - No shared test files (unless read-only)
@@ -379,20 +393,20 @@ Expensive initialization (process start, session creation, model selection) shou
 
 ## Design-to-Implementation Bridge
 
-Use [vertical-gate-planning](../vertical-gate-planning/SKILL.md) to turn a reviewed design into a repository roadmap, obtain approval and track acceptance. Use this skill to coordinate implementation inside the active gate. A branch review authorizes a merge, not acceptance of the gate.
+Use [vertical-gate-planning](../vertical-gate-planning/SKILL.md) to turn a reviewed design into a repository roadmap, obtain approval and track acceptance when a gated delivery plan is needed. Use this skill for contribution discipline with or without that plan; when a plan is in force, coordinate implementation only inside its approved active gate.
 
 ### 1. SDLC Checkpoint — Verify Before Implementing
 
-Before writing any implementation code, verify the design process is complete. Don't skip ahead to coding when the design is still in flux — it creates rework, inconsistencies, and scope creep.
+For significant design work, verify the design process is complete before writing implementation code. Don't skip ahead to coding when the design is still in flux — it creates rework, inconsistencies, and scope creep. For small standalone fixes, use the bounded behavior, scope and verification check in Applicability and Routing instead of requiring full design artifacts.
 
-**Pre-implementation checklist:**
+**Pre-implementation checklist for significant design work:**
 - ✅ **Use cases written** (pure behavior, no implementation details) — every user journey is documented
 - ✅ **Design docs done** (concepts, contracts, invariants — no code) — architecture is defined across all layers
 - ✅ **Architecture review passed** (consistency, traceability, feasibility) — design has been validated
 - ✅ **Test plan exists** (scenarios mapped to use cases) — acceptance criteria are clear
-- ✅ **Plan approved** — the current gate names a runnable outcome, measurable exits and regression checks; all preceding gates are accepted
+- ✅ **When following a gated plan: plan approved** — the current gate names a runnable outcome, measurable exits and regression checks; all preceding gates are accepted. Apply this requirement to all work under that plan, including small fixes.
 
-If any checkpoint is missing, go back. Don't implement against incomplete design. Half-finished use cases lead to missing error paths. Unreviewed design docs lead to layer violations and architectural drift. A test plan created after implementation is just documentation of what you already built, not a quality gate.
+If any applicable checkpoint is missing, go back. Don't implement against incomplete design. Half-finished use cases lead to missing error paths. Unreviewed design docs lead to layer violations and architectural drift. A test plan created after implementation is just documentation of what you already built, not a quality gate.
 
 **Why this matters:** The design phase forces you to think through edge cases, error handling, state transitions, and cross-component contracts BEFORE committing to code. Skipping straight to implementation means discovering these issues late, when they're expensive to fix and require rework across multiple layers.
 
@@ -400,11 +414,11 @@ If any checkpoint is missing, go back. Don't implement against incomplete design
 
 The existing "Diagnose Before Dispatching" rule (#3 in Core Rules) introduces this concept but focuses on problem diagnosis. Here we expand it into a full implementation scouting procedure that bridges design to code.
 
-Before dispatching implementation work packages, scout the path needed for the approved gate. Leave later gates out of scope.
+Before dispatching implementation work packages, scout the path needed for the requested contribution. When following a gated plan, scout only the approved active gate and leave later gates out of scope.
 
 **Full scouting procedure:**
 
-**a. Read the design doc** — Understand what needs to be built. Review the layer-by-layer design (core contracts, workflows, adapters, infrastructure). Identify the key concepts, ports, and invariants defined in the design.
+**a. Read the requirements and applicable design docs** — Understand the requested behavior and constraints. For design-driven work, review the layer-by-layer design (core contracts, workflows, adapters, infrastructure) and identify its key concepts, ports and invariants.
 
 **b. Scan the codebase** — Find existing patterns, interfaces, and registration points. Look for:
 - Similar features already implemented (copy the pattern)
@@ -415,14 +429,14 @@ Before dispatching implementation work packages, scout the path needed for the a
 - Middleware or pipeline registration points
 - Database migration patterns
 
-**c. Map the implementation** — For each exit check, identify the concrete work:
+**c. Map the implementation** — For each contribution acceptance check (or gate exit check), identify the concrete work:
 - **New files/classes to create** — entities, value objects, ports, adapters, workflows, handlers
 - **Existing files to modify** — DI registration, app startup, config files, migration scripts
 - **Dependencies** — which contracts must be agreed or changes integrated before dependent work starts
 - **File overlaps** — which changes touch the same files (blocks parallelization)
 
 **d. Produce work packages** — Group changes into focused, isolated units:
-- Group by behavior and ownership within this gate, not by architectural layer
+- Group by behavior and ownership within the contribution scope (and active gate when following a gated plan), not by architectural layer
 - Target 3-7 changes per work package
 - No file overlap between parallel work packages
 - Shared files (DI, config, migrations) assigned to exactly one work package
@@ -434,7 +448,7 @@ Before dispatching implementation work packages, scout the path needed for the a
 - Where the risk is highest (complex workflows, cross-cutting changes, database schema)
 - Which packages need senior review vs junior review
 
-**Example mapping:**
+**Example mapping within an approved gate:**
 ```
 Gate 1: Download a one-row report through the existing report page.
 
@@ -452,7 +466,7 @@ After integration: parse the downloaded row, verify denial and rerun access test
 Record evidence before accepting Gate 1. Batch exports remain out of scope.
 ```
 
-**Output:** Scoped work packages for the active gate, each with explicit file boundaries, dependencies and a check tied to the gate's outcome.
+**Output:** Scoped work packages for the requested contribution, each with explicit file boundaries, dependencies and a check tied to its intended outcome. Include the gate's exit check when following a gated plan.
 
 ### 3. Architecture Design Process Reference
 
@@ -460,7 +474,7 @@ This skill (sdlc-practices) focuses on the implementation and delivery phase of 
 
 For the **full design process** (brainstorm → vision → use cases → layered design → review gate), see the **architecture-design-process** skill. That process produces the design artifacts that feed into this implementation workflow.
 
-**The handoff point:** The architecture design process ends with a reviewed, complete set of design documents and use cases. This implementation workflow begins with the "SDLC Checkpoint" (see section 1 above) to verify that handoff is complete before coding starts.
+**The handoff point for significant design work:** The architecture design process ends with a reviewed, complete set of design documents and use cases. Use the "SDLC Checkpoint" (see section 1 above) to verify that handoff is complete before coding starts.
 
 ### 4. DDD Language Discipline
 
@@ -528,7 +542,7 @@ Code quality requires iteration. Don't accept first implementation drafts — re
 - For trivial fixes (formatting, obvious bugs), coordinator can verify and merge
 - For structural fixes or BLOCKING findings, re-dispatch the reviewer
 
-**5. Merge when clean** — All tests pass, all blockers addressed, scope clean, design match confirmed.
+**5. Merge when clean** — All tests pass, all blockers addressed, scope clean, applicable design match confirmed and repository merge requirements satisfied (Core Rule #5).
 
 **Expected cycle count:**
 - Trivial changes (docs, config): 1 review cycle
@@ -545,7 +559,7 @@ Code quality requires iteration. Don't accept first implementation drafts — re
 
 ## Work Package Planning
 
-When a code review or task produces many findings, group only those in the active gate into work packages. Record unrelated findings separately.
+When a code review or task produces many findings, group those within the requested contribution scope into work packages. When following a gated plan, include only findings in the approved active gate. Record unrelated findings separately.
 
 **Grouping criteria:**
 - By observable behavior and exit check
@@ -554,11 +568,13 @@ When a code review or task produces many findings, group only those in the activ
 
 **Dependency chain template:**
 ```
-Active gate: agreed outcome and contracts
+Requested contribution: agreed outcome and contracts
     ├─ WP-A → review → merge
     └─ WP-B → review → merge  (parallel only if independent)
-Integrated demonstration + regression checks → update gate scorecard
+Integrated verification + regression checks → record results
 ```
+
+When following a gated plan, tie packages to the active gate's exit checks and record integrated acceptance evidence in its scorecard using [vertical-gate-planning](../vertical-gate-planning/SKILL.md).
 
 **Each WP gets:**
 - A dedicated feature branch
@@ -572,7 +588,8 @@ Integrated demonstration + regression checks → update gate scorecard
 You are **{AgentName}** — developer on the {Project} team.
 
 **Repo:** `{repo_path}`
-**Active gate:** {plan path, gate ID, exit check and agreed contract}
+**Contribution:** {requested outcome, acceptance checks and agreed contracts}
+**Active gate (only when following a gated plan):** {plan path, gate ID and exit check}
 
 ## CRITICAL RULES
 - Work ONLY on `feature/{branch-name}` branch

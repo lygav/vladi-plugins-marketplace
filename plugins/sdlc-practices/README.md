@@ -1,16 +1,18 @@
 # sdlc-practices (v0.6.0)
 
-Plan delivery in runnable increments and coordinate agent work inside each approved gate.
+Manage code contributions — standalone changes or work inside an approved gate — with branch/worktree isolation, required review and CI/merge checks, and safe parallel implementation. Also plan runnable delivery increments with the bundled vertical-gate-planning skill.
 
 ## What This Plugin Provides
 
 | Skill | When to use it |
 |---|---|
-| [vertical-gate-planning](skills/vertical-gate-planning/SKILL.md) | Turn a design into an end-to-end roadmap, agree on measurable exits and resume from a live acceptance scorecard. |
-| [sdlc-practices](skills/sdlc-practices/SKILL.md) | Split the active gate into work packages, isolate branches, dispatch agents, test, review and merge. |
+| [sdlc-practices](skills/sdlc-practices/SKILL.md) | Manage standalone or gated contributions: scope work packages, isolate branches/worktrees, dispatch independent agents, test, review and satisfy required CI checks, approvals and branch rules before merging. |
+| [vertical-gate-planning](skills/vertical-gate-planning/SKILL.md) | Additionally, turn a design into an end-to-end roadmap, agree on measurable exits and resume from a live acceptance scorecard. |
 
-Start with the [plan template](skills/vertical-gate-planning/references/plan-template.md)
+For gated roadmaps, start with the [plan template](skills/vertical-gate-planning/references/plan-template.md)
 or compare [horizontal phases with vertical gates](skills/vertical-gate-planning/references/horizontal-vs-vertical-examples.md).
+
+Follow the [skill's applicability and routing guidance](skills/sdlc-practices/SKILL.md#applicability-and-routing): small standalone fixes do not need a full design process or roadmap; significant design work retains its design prerequisites. Unrelated factual code questions need neither skill by default.
 
 ## Installation
 
@@ -24,11 +26,14 @@ copilot --plugin-dir /path/to/sdlc-practices
 
 ## Example prompts
 
-1. “Turn the design into a roadmap with a runnable first gate and measurable exit criteria.”
-2. “Break down the active gate into independent work packages with one writer per file.”
-3. “Resume the gated plan, check the evidence and identify the next step.”
+1. “Manage this standalone bug-fix contribution from scoped implementation through review and merge.”
+2. “Isolate these contributions in separate branches and worktrees.”
+3. “Check required reviews, CI checks, approvals and branch rules before merging.”
+4. “Split this contribution into independent parallel work packages with one writer per file.”
+5. “Turn the design into a roadmap with a runnable first gate and measurable exit criteria.” — use vertical-gate-planning.
+6. “Break down the active gate into independent work packages, then resume acceptance tracking.” — use sdlc-practices for implementation and vertical-gate-planning for acceptance.
 
-Approve the plan before implementation. A reviewed merge does not close a gate:
+When following a gated plan, approve it before implementation and stay inside the active gate. A reviewed merge does not close a delivery gate:
 run the integrated scenario and regression checks, then record the evidence
 in the repository plan before advancing.
 
